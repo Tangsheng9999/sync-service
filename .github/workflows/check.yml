@@ -1,0 +1,13 @@
+name: check
+on: [push, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Import and fetch
+        run: |
+          node --input-type=module -e "const m=await import('./_worker.js'); const store=new Map(); const env={ADMIN:'test-admin-password',KV:{get:async k=>store.get(k)??null,put:async(k,v)=>{store.set(k,v)},delete:async k=>{store.delete(k)},list:async()=>({keys:[...store.keys()].map(name=>({name}))})}}; const ctx={waitUntil(){},passThroughOnException(){}}; const r=await m.default.fetch(new Request('https://example.com/'),env,ctx); console.log('status',r.status); console.log((await r.text()).slice(0,500));"
