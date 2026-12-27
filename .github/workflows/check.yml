@@ -8,6 +8,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Import and fetch
+      - name: Wrangler dev fetch
+        env:
+          ADMIN: test-admin-password
         run: |
-          node --input-type=module -e "const m=await import('./_worker.js'); const store=new Map(); const env={ADMIN:'test-admin-password',KV:{get:async k=>store.get(k)??null,put:async(k,v)=>{store.set(k,v)},delete:async k=>{store.delete(k)},list:async()=>({keys:[...store.keys()].map(name=>({name}))})}}; const ctx={waitUntil(){},passThroughOnException(){}}; const r=await m.default.fetch(new Request('https://example.com/'),env,ctx); console.log('status',r.status); console.log((await r.text()).slice(0,500));"
+          echo "ADMIN=test-admin-password" > .dev.vars
+          npx -y wrangler@4 dev --port 8787 --ip 127.0.0.1 > wrangler.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8787/ && break; sleep 2; done
+          curl -s -i http://127.0.0.1:8787/ | head -c 2000; echo
+          echo '--- wrangler log ---'
+          cat wrangler.log
