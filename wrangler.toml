@@ -1,9 +1,8 @@
 name = "sync-service"
 main = "_worker.js"
-compatibility_date = "2025-09-01"
+compatibility_date = "2024-11-06"
 workers_dev = true
 keep_vars = true
-compatibility_flags = ["nodejs_compat"]
 
 [[kv_namespaces]]
 binding = "KV"
@@ -11,3 +10,11 @@ id = "a7a1ce4384624dadb57ff9d7a1ae2d59"
 
 [observability]
 enabled = true
+
+
+
+
+
+
+
+
