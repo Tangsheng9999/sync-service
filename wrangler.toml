@@ -31,8 +31,12 @@
 
 
 
+
+
+
+
 name = "sync-service"
-main = "_worker.js"
+main = "worker.js"
 compatibility_date = "2024-11-06"
 workers_dev = true
 keep_vars = true
@@ -40,8 +44,16 @@ keep_vars = true
 
 
 
+
+
+
+
 # 注册链路只用 fetch 直连注册入口，无需任何额外的兼容性开关
 compatibility_flags = []
+
+
+
+
 
 
 
@@ -60,4 +72,6 @@ compatibility_flags = []
 [[kv_namespaces]]
 binding = "KV"
 id = "a7a1ce4384624dadb57ff9d7a1ae2d59"    # warp-yaml-KV（作者账号的命名空间，一键部署时会被自动改写）
-# sync-service deployment
+
+[observability]
+enabled = true
